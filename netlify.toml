@@ -1,0 +1,13 @@
+# Netlify: build otomatis saat repo di-push (atau lewat "Deploy manually" -> upload folder dist).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Menghindari halaman lama ter-cache setelah deploy ulang.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
